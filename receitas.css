@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f5f7fa;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+
+.header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.header.scrolled {
+  background: #007BFF;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* LOGO */
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.logo-text {
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* MENU */
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  font-size: 15px;
+}
+
+.menu a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: white;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.menu a:hover::after,
+.menu a.active::after {
+  width: 100%;
+}
+
+.menu-mobile {
+  display: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.receitas-hero {
+  height: 55vh;
+  background:
+    linear-gradient(rgba(0,123,255,0.65), rgba(0,123,255,0.65)),
+    url('https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1600&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-content {
+  z-index: 2;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  max-width: 650px;
+}
+
+/* FILTROS */
+
+.filtros {
+  padding: 40px 20px 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filter-btn {
+  border: none;
+  background: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #007BFF;
+  color: white;
+}
+
+/* GRID */
+
+.receitas-grid {
+  max-width: 1300px;
+  margin: 40px auto 100px;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* CARD */
+
+.receita-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: 0.4s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.receita-card:hover {
+  transform: translateY(-10px);
+}
+
+.card-image {
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.receita-card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 25px;
+}
+
+.categoria {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #007BFF;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card-content h3 {
+  color: #222;
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.card-content p {
+  color: #666;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #007BFF;
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.footer h2 {
+  margin-bottom: 25px;
+}
+
+.icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icons a {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.icons a:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.25);
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+  background: #25D366;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-decoration: none;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.6s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 768px) {
+
+  .header {
+    padding: 15px 20px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .menu-mobile {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .card-image img {
+    height: 350px;
+  }
+
+}
+/* FILTRO ATIVO */
+
+.filter-btn.active {
+  background: #007BFF;
+  color: white;
+}
+
+/* ANIMAÇÃO FILTRO */
+
+.receita-card.hide {
+  display: none;
+}
